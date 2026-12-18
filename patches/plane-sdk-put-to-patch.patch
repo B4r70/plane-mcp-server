@@ -1,0 +1,22 @@
+--- a/plane/api/pages.py
++++ b/plane/api/pages.py
+@@ -136,7 +136,7 @@
+             Content is written through Plane's live collaboration service, which owns
+             the document. If it is unreachable the API answers 502 and nothing is
+             written, rather than leaving the editor showing the old text.
+         """
+-        response = self._put(
++        response = self._patch(
+             f"{workspace_slug}/pages/{page_id}",
+             data.model_dump(exclude_none=True, mode="json"),
+         )
+@@ -163,7 +163,7 @@
+             Content is written through Plane's live collaboration service, which owns
+             the document. If it is unreachable the API answers 502 and nothing is
+             written, rather than leaving the editor showing the old text.
+         """
+-        response = self._put(
++        response = self._patch(
+             f"{workspace_slug}/projects/{project_id}/pages/{page_id}",
+             data.model_dump(exclude_none=True, mode="json"),
+         )
